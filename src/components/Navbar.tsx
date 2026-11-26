@@ -7,13 +7,37 @@ import { COMPANY_INFO } from '../data/company';
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsMenuOpen, setProductsMenuOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     setMobileOpen(false);
     setProductsMenuOpen(false);
+    setMobileProductsOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        setProductsMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -141,7 +165,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#DCE5EF] text-[#231F20] hover:bg-[#F3F7FB] hover:border-[#0065B3] transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#DCE5EF] text-[#231F20] hover:bg-[#F3F7FB] hover:border-[#0065B3] transition-colors cursor-pointer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -150,61 +174,149 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Backdrop & Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[74px] sm:top-[82px] bottom-0 z-50 bg-white border-t border-[#DCE5EF] overflow-y-auto">
-          <nav className="p-5 flex flex-col gap-1" aria-label="Mobile navigation">
-            <Link to="/" className="py-3 px-3 text-base font-medium text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3]">
-              Home
-            </Link>
-            <Link to="/about-us/" className="py-3 px-3 text-base font-medium text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3]">
-              About Us
-            </Link>
-            <Link to="/products/" className="py-3 px-3 text-base font-medium text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3]">
-              All Products
-            </Link>
-            <div className="pl-4 py-1 flex flex-col gap-0.5 border-l border-[#DCE5EF] ml-3 my-1">
-              {PRODUCT_CATEGORIES.map((cat) => (
-                <Link
-                  key={cat.slug}
-                  to={`/products/${cat.slug}/`}
-                  className="py-2 px-3 text-sm text-[#4A5565] hover:text-[#0065B3] rounded-md hover:bg-[#F3F7FB]"
-                >
-                  {cat.name}
-                </Link>
-              ))}
-            </div>
-            <Link to="/industries/" className="py-3 px-3 text-base font-medium text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3]">
-              Industries Served
-            </Link>
-            <Link to="/authorizations/" className="py-3 px-3 text-base font-medium text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3]">
-              Authorizations &amp; Certifications
-            </Link>
-            <Link to="/downloads/" className="py-3 px-3 text-base font-medium text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3]">
-              Downloads &amp; Catalogues
-            </Link>
-            <Link to="/social-media/" className="py-3 px-3 text-base font-medium text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3]">
-              Social Media
-            </Link>
-            <Link to="/contact-us/" className="py-3 px-3 text-base font-medium text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3]">
-              Contact Us
-            </Link>
+        <div className="lg:hidden fixed inset-0 z-50 flex flex-col">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
 
-            <div className="pt-4 mt-2 border-t border-[#DCE5EF] flex flex-col gap-3">
-              <Link
-                to="/request-a-quote/"
-                className="w-full py-3 px-4 text-sm btn-brand-primary"
+          {/* Drawer Panel */}
+          <div className="relative z-10 w-full max-h-[calc(100vh-72px)] sm:max-h-[calc(100vh-80px)] mt-[72px] sm:mt-20 bg-white border-t border-[#DCE5EF] shadow-2xl overflow-y-auto flex flex-col">
+            <div className="px-5 py-3.5 border-b border-[#DCE5EF] flex items-center justify-between bg-[#F3F7FB]">
+              <span className="text-xs font-semibold tracking-wider text-[#647080]">
+                NAVIGATION MENU
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="p-2 rounded-lg text-[#231F20] hover:bg-white hover:text-[#0065B3] transition-colors cursor-pointer"
               >
-                Request a Quote
-              </Link>
-              <a
-                href={COMPANY_INFO.phones[0].href}
-                className="w-full py-2.5 px-4 text-sm btn-brand-secondary tabular-nums"
-              >
-                Call {COMPANY_INFO.phones[0].display}
-              </a>
+                <X className="w-5 h-5" />
+              </button>
             </div>
-          </nav>
+
+            <nav className="p-5 flex flex-col gap-1.5" aria-label="Mobile navigation">
+              <Link
+                to="/"
+                onClick={() => setMobileOpen(false)}
+                className="py-3 px-3.5 text-base font-semibold text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3] transition-colors"
+              >
+                Home
+              </Link>
+              <Link
+                to="/about-us/"
+                onClick={() => setMobileOpen(false)}
+                className="py-3 px-3.5 text-base font-semibold text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3] transition-colors"
+              >
+                About Us
+              </Link>
+
+              {/* Mobile Products Accordion */}
+              <div className="rounded-lg border border-[#DCE5EF] bg-[#F3F7FB] overflow-hidden">
+                <div className="flex items-center justify-between px-3.5 py-3">
+                  <Link
+                    to="/products/"
+                    onClick={() => setMobileOpen(false)}
+                    className="text-base font-semibold text-[#231F20] hover:text-[#0065B3]"
+                  >
+                    Products Catalog
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setMobileProductsOpen((v) => !v)}
+                    aria-expanded={mobileProductsOpen}
+                    aria-label="Toggle product categories list"
+                    className="p-2 text-[#4A5565] hover:text-[#0065B3] rounded-md transition-colors cursor-pointer"
+                  >
+                    <ChevronDown
+                      className={`w-5 h-5 transition-transform duration-200 ${
+                        mobileProductsOpen ? 'rotate-180 text-[#0065B3]' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {mobileProductsOpen && (
+                  <div className="px-3 pb-3 pt-1 border-t border-[#DCE5EF] bg-white grid grid-cols-1 gap-1">
+                    <Link
+                      to="/products/"
+                      onClick={() => setMobileOpen(false)}
+                      className="py-2.5 px-3 text-xs font-semibold text-[#0065B3] hover:underline"
+                    >
+                      View All Products &rarr;
+                    </Link>
+                    {PRODUCT_CATEGORIES.map((cat) => (
+                      <Link
+                        key={cat.slug}
+                        to={`/products/${cat.slug}/`}
+                        onClick={() => setMobileOpen(false)}
+                        className="py-2.5 px-3 text-sm text-[#231F20] hover:bg-[#F3F7FB] hover:text-[#0065B3] rounded-md transition-colors"
+                      >
+                        {cat.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <Link
+                to="/industries/"
+                onClick={() => setMobileOpen(false)}
+                className="py-3 px-3.5 text-base font-semibold text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3] transition-colors"
+              >
+                Industries Served
+              </Link>
+              <Link
+                to="/authorizations/"
+                onClick={() => setMobileOpen(false)}
+                className="py-3 px-3.5 text-base font-semibold text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3] transition-colors"
+              >
+                Authorizations &amp; Certifications
+              </Link>
+              <Link
+                to="/downloads/"
+                onClick={() => setMobileOpen(false)}
+                className="py-3 px-3.5 text-base font-semibold text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3] transition-colors"
+              >
+                Downloads &amp; Catalogues
+              </Link>
+              <Link
+                to="/social-media/"
+                onClick={() => setMobileOpen(false)}
+                className="py-3 px-3.5 text-base font-semibold text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3] transition-colors"
+              >
+                Social Media
+              </Link>
+              <Link
+                to="/contact-us/"
+                onClick={() => setMobileOpen(false)}
+                className="py-3 px-3.5 text-base font-semibold text-[#231F20] rounded-lg hover:bg-[#F3F7FB] hover:text-[#0065B3] transition-colors"
+              >
+                Contact Us
+              </Link>
+
+              <div className="pt-4 mt-3 border-t border-[#DCE5EF] flex flex-col gap-3">
+                <Link
+                  to="/request-a-quote/"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full py-3.5 px-4 text-sm font-semibold btn-brand-primary text-center"
+                >
+                  Request a Quote
+                </Link>
+                <a
+                  href={COMPANY_INFO.phones[0].href}
+                  className="w-full py-3 px-4 text-sm font-semibold btn-brand-secondary text-center tabular-nums"
+                >
+                  Call {COMPANY_INFO.phones[0].display}
+                </a>
+              </div>
+            </nav>
+          </div>
         </div>
       )}
     </header>
