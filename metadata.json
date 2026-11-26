@@ -1,0 +1,8 @@
+{
+  "name": "Sunrise Enterprises — Precision Engineering & Industrial Tools | Bengaluru",
+  "description": "Precision measuring instruments, carbide & HSS cutting tools, engineering gauges, deburring tools, torque tools, and NDT instruments in Bengaluru since 1985.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

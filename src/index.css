@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  /* Extracted directly from genuine Sunrise Enterprises logo (output-onlinepngtools-1.png) */
+  --brand-primary: #0065B3;
+  --brand-primary-hover: #004E8C;
+  --brand-primary-light: #EBF4FC;
+  --brand-secondary: #F48221;
+  --brand-accent: #F15A23;
+  --brand-dark: #07192E;
+  --brand-dark-elevated: #0D2542;
+  --brand-light: #F3F7FB;
+  --text-primary: #231F20;
+  --text-secondary: #4A5565;
+  --text-muted: #647080;
+  --background-primary: #FFFFFF;
+  --border-subtle: #DCE5EF;
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background-color: var(--background-primary);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Unified Button Design System */
+.btn-brand-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgba(7, 25, 46, 0.12);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-brand-primary:hover {
+  background-color: var(--brand-primary-hover);
+  box-shadow: 0 4px 12px rgba(0, 101, 179, 0.24);
+}
+
+.btn-brand-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--background-primary);
+  color: var(--brand-primary);
+  border: 1px solid var(--brand-primary);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-brand-secondary:hover {
+  background-color: var(--brand-primary-light);
+  color: var(--brand-primary-hover);
+}
+
+.btn-brand-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--brand-secondary);
+  color: var(--text-primary);
+  font-weight: 700;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(7, 25, 46, 0.16);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-brand-accent:hover {
+  background-color: #e67312;
+  box-shadow: 0 4px 12px rgba(244, 130, 33, 0.28);
+}
+
+.btn-brand-dark-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: rgba(13, 37, 66, 0.85);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-brand-dark-outline:hover {
+  background-color: var(--brand-dark-elevated);
+  border-color: var(--brand-secondary);
+}
+
+/* Precision engineering grid backdrops derived from logo cobalt */
+.bg-precision-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 101, 179, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 101, 179, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-precision-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(0, 101, 179, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 101, 179, 0.14) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle brand hero section banner gradient */
+.bg-brand-banner {
+  background: linear-gradient(135deg, #07192E 0%, #0A2545 62%, #004E8C 100%);
+}
+
+/* Inner page banner subtle compositor-only entrance animations */
+@keyframes bannerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bannerBgReveal {
+  from {
+    opacity: 0.72;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.banner-fade-up {
+  animation: bannerFadeUp 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.banner-delay-1 {
+  animation-delay: 50ms;
+}
+
+.banner-delay-2 {
+  animation-delay: 110ms;
+}
+
+.banner-delay-3 {
+  animation-delay: 170ms;
+}
+
+.banner-delay-4 {
+  animation-delay: 230ms;
+}
+
+.banner-bg-reveal {
+  animation: bannerBgReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
